@@ -41,7 +41,7 @@
     <main id="content">
       <section class="hero hero--post" aria-labelledby="post-title">
         <div class="hero-inner">
-          <p class="eyebrow">Oct 20, 2026 · AI · Hardware · 4 min read</p>
+          <p class="eyebrow">Oct 20, 2026 · AI · Hardware · 3 min read</p>
           <h1 id="post-title" class="post-hero-title">Inference, Bottom Up</h1>
           <p class="hero-subtitle">Why a machine with huge memory can still be slow at running a language model, built up one step at a time.</p>
         </div>
@@ -75,16 +75,8 @@
             </figure>
 
             <h2>Step through it yourself</h2>
-            <p>The interactive version has eleven steps, including a slider for the one number that decides everything: how many tokens share each trip from memory to the chip.</p>
+            <p>The interactive version breaks it into eleven steps, with a slider for how many tokens share each trip from memory to the chip.</p>
             <iframe id="ibu-frame" class="ibu-frame" src="walkthrough.html" title="Inference, Bottom Up: interactive walkthrough" loading="lazy"></iframe>
-
-            <h2>The numbers for Qwen3.8 27B</h2>
-            <ul>
-              <li><strong>Memory.</strong> 27 billion weights at 4 bits is about 16 GB. It fits on a 32 GB card but not on a 16 GB one, because the conversation needs room too.</li>
-              <li><strong>Writing.</strong> Every token reads all 16 GB from memory. An H100 moves 3,350 GB/s, so at best about 209 tokens/s. A Mac Studio M3 Ultra manages about 51, a DGX Spark about 17.</li>
-              <li><strong>Reading.</strong> A 2,000-token prompt takes about 108 trillion operations. An H100 gets through that in about 0.1 seconds, an M3 Ultra in about 4.</li>
-            </ul>
-            <p>These are ideal figures from published peak specs. Real software reaches roughly 50 to 80% of them. Compute for the Macs and the DGX Spark is estimated, since Apple doesn't publish it and NVIDIA quotes the Spark in 4-bit.</p>
           </div>
 
           <nav class="post-nav" aria-label="Adjacent posts"><a href="../porting-lokalbot-to-linux-and-windows/"><span>Newer note</span><strong>Porting LokalBot to Linux and Windows with agents</strong></a><a href="../anatomy-of-a-token/"><span>Older note</span><strong>Anatomy of a Token</strong></a></nav>

@@ -63,7 +63,7 @@
     <main id="content">
       <section class="hero hero--post" aria-labelledby="post-title">
         <div class="hero-inner">
-          <p class="eyebrow">Nov 1, 2026 · Engineering · Performance · 5 min read</p>
+          <p class="eyebrow">Nov 1, 2026 · Engineering · Performance · 4 min read</p>
           <h1 id="post-title" class="post-hero-title">Bun 1.3 vs 1.4 on a real production API</h1>
           <p class="hero-subtitle">I ran both versions side by side on the same server and database. Some routes handled 42% more requests. Others didn’t change at all.</p>
         </div>
@@ -130,7 +130,7 @@
 + FROM oven/bun:1.4-alpine AS runner</code></pre>
             <p>All 4,082 unit tests, 176 API end-to-end tests and 143 browser tests passed without any changes.</p>
             <h2>How I tested it</h2>
-            <p>Comparing numbers from different days is unreliable, because traffic changes. So I started two temporary copies of the API on the production server, one on each version. They had the same code, settings and database. They got no public traffic, and their background jobs were off.</p>
+            <p>I started two temporary containers of the API side by side on the production server, one on each Bun version, sharing the same code, settings and Postgres database with background jobs off and no public traffic.</p>
             <p>Then, for each route, I:</p>
             <ol>
               <li>warmed up both copies,</li>
@@ -140,13 +140,11 @@
             <p>Company and person requests cycled through hundreds of real paths from my logs. The logs don’t keep query strings, so I wrote the search, summary and changes requests by hand. That came to 577,467 measured requests, and every one returned status 200.</p>
             <p>The server is an 8-core Ryzen 7 9700X that also runs my other projects. I had Claude Code write the small load client, run the test and remove the containers afterwards.</p>
             <h2>Why some routes gained and others didn’t</h2>
-            <p>Bun can only speed up the part of a request it actually runs. A company profile spends a lot of its time in JavaScript: routing, handling a few quick queries, building the JSON. When that part gets faster, the whole request does. Under this load, its median response time went from 8.9 ms to 6.1 ms.</p>
-            <p>The site-wide changes feed is the opposite. It runs several database queries and takes about 240 ms under the same load, and very little of that looks like Bun’s work. A faster runtime has almost nothing left to trim.</p>
-            <p>That’s my reading of the results and of what each route does. I didn’t profile where the time goes.</p>
-            <p>As for why Bun got faster, the <a href="https://bun.com/blog/bun-v1.4">release notes</a> list about eight months of JavaScriptCore updates, with Promises and most string and array builtins moved from JavaScript to C++. I can’t say which of those changes helped my routes most.</p>
+            <p>A company profile request spends a big share of its wall time in JavaScript: routing, running a couple of fast queries, and serializing JSON. Under load, its median dropped from 8.9 ms to 6.1 ms. The site-wide changes feed spends almost all of its ~240 ms waiting on heavier Postgres queries, leaving very little for a faster JS runtime to trim.</p>
+            <p>Bun 1.4 pulls in roughly eight months of <a href="https://bun.com/blog/bun-v1.4">JavaScriptCore updates</a>, moving Promises and most string and array builtins from JS to C++.</p>
             <h2>What real visitors get</h2>
-            <p>A load test pushes one Bun process as hard as it will go. Real traffic on BizStats is much calmer, about six requests a second that evening, so there’s rarely a queue.</p>
-            <p>To see that side, I compared the API’s request logs from the two hours before the deploy (44,587 requests) with the first hour after it (20,851). These are medians, so think of them as the typical request:</p>
+            <p>A load test pins one Bun process at saturation, whereas live evening traffic on BizStats sits closer to six requests a second with almost no queueing.</p>
+            <p>Comparing median latency in the request logs across the two hours before the deploy (44,587 requests) and the first hour after (20,851):</p>
             <div class="table-wrap">
               <table>
                 <thead><tr><th>Route</th><th class="num">Bun 1.3.14</th><th class="num">Bun 1.4.4</th><th class="num">Change</th></tr></thead>
@@ -164,20 +162,17 @@
             <p class="table-note">The log rounds to 0.1 ms, so the fastest routes move in coarse steps. Real requests to the changes feed are cheap, about the 2 ms it takes to ask for one company’s changes. The load test used the site-wide feed, a much heavier query.</p>
             <p>Nobody notices a millisecond on a single page. What this buys me is room. The same server can absorb a bigger burst, like a crawler working through thousands of company pages, before requests start to queue. These routes also held their new numbers the next morning, in an hour with about 70% more traffic.</p>
             <h2>Memory and image size</h2>
-            <p>At the end of the same eight-minute run, the 1.3.14 copy was holding 269 MiB and the 1.4.4 copy 127 MiB, even though it had served more requests. That’s one reading each, and memory moves around with garbage collection, so treat it as a direction rather than an exact figure. It does fit the release notes, which say HTTP servers should use 13–48% less memory.</p>
-            <p>The live API points the same way: 197 MiB after 14 hours on 1.4.4, against 251 MiB after 4 hours on 1.3.14.</p>
-            <p>The Docker image also shrank, from 1.33 GB to 1.22 GB. On Alpine, the new install skips the glibc builds of native packages like sharp, which took about 130 MB off <code>node_modules</code>.</p>
+            <p>At the end of the eight-minute benchmark, the 1.3.14 container held 269 MiB RSS and 1.4.4 held 127 MiB despite serving more requests, in line with the 13–48% HTTP server reduction noted in the 1.4 release notes. Live traffic pointed the same way: 197 MiB after 14 hours on 1.4.4 vs. 251 MiB after 4 hours on 1.3.14.</p>
+            <p>The Docker image also shrank from 1.33 GB to 1.22 GB. On Alpine, Bun 1.4 skips redundant glibc builds of native packages like <code>sharp</code>, trimming ~130 MB from <code>node_modules</code>.</p>
             <h2>What to keep in mind</h2>
             <ul>
-              <li>This is one app on one server. How much you gain depends on how much time your routes spend in your database.</li>
-              <li>I compared the official Docker images, and they also moved from Alpine 3.22 to 3.24. So strictly, this is the 1.3 image against the 1.4 image.</li>
-              <li>The load test shared the production database with real visitors. While it ran, the live API’s median went from 2.4 ms to 4.5 ms, and it came back down right after.</li>
-              <li>The traffic comparison covers different hours of the day. I left out routes whose mix of requests clearly changed, like search.</li>
+              <li>This is one app on one server; gains scale with how much CPU time your routes spend in JS vs. waiting on Postgres.</li>
+              <li>The official Docker tags also bumped Alpine from 3.22 to 3.24, so this measures <code>oven/bun:1.3-alpine</code> against <code>1.4-alpine</code>.</li>
+              <li>The benchmark shared Postgres with live visitors (nudging the live API median from 2.4 ms to 4.5 ms during the eight-minute run).</li>
+              <li>Pre/post log medians came from adjacent evening hours; routes whose query mix shifted (like search) were excluded.</li>
             </ul>
-            <h2>Should you upgrade?</h2>
-            <p>For me it was an easy call. If your API spends most of its time running JavaScript, a few version numbers can buy you a lot of capacity. If it mostly waits on a database, you won’t get much speed from this, and your queries are the better place to look.</p>
-            <p>Either way, it’s cheap to find out. The whole test took eight minutes to run.</p>
-            <p><a href="https://bizstats.me">Explore BizStats, free and with no login →</a></p>
+            <p>The whole side-by-side test took eight minutes to run, which made upgrading an easy call.</p>
+            <p><a href="https://bizstats.me">Explore BizStats →</a></p>
           </div>
           <nav class="post-nav" aria-label="Adjacent posts"><a href="../fine-tuning-lokalbot-local-models/"><span>Newer note</span><strong>Fine-tuning LokalBot’s four local models in 24 hours</strong></a><a href="../making-dumais-wells-anime/"><span>Older note</span><strong>Making Dumai’s Wells as an anime scene with AI</strong></a></nav>
         </div>

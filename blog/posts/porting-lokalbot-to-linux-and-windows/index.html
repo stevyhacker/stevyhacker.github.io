@@ -69,7 +69,7 @@
     <main id="content">
       <section class="hero hero--post" aria-labelledby="post-title">
         <div class="hero-inner">
-          <p class="eyebrow">Oct 20, 2026 · AI · Engineering · 10 min read</p>
+          <p class="eyebrow">Oct 20, 2026 · AI · Engineering · 8 min read</p>
           <h1 id="post-title" class="post-hero-title">Porting LokalBot to Linux and Windows with agents</h1>
           <p class="hero-subtitle">Notes from a three-day port of a 150,000-line Swift app to Rust, including a first attempt that didn&#x27;t work.</p>
         </div>
@@ -100,7 +100,6 @@
 <figure><a href="hero.webp" title="Open full size"><img src="hero.webp" alt="The same demo meeting open in LokalBot on macOS, Linux and Windows" width="1000" height="640" loading="lazy" decoding="async" /></a><figcaption>The same demo meeting on macOS, where the app is Swift, and in the new Rust version on Linux and Windows. The agents even swapped out the Apple-specific demo data, so FaceTime became Microsoft Teams and AirDrop became a shared drive.</figcaption></figure>
 <h2>What LokalBot is</h2>
 <p><a href="https://github.com/stevyhacker/LokalBot">LokalBot</a> is a private work memory app for the Mac. It records and transcribes meetings on device, writes notes with a local model, remembers what was on screen, completes text in other apps, and has an agent mode that can work on your files with your approval. The Mac app is about 150,000 lines of Swift, and almost every feature depends on something the operating system provides, from capturing system audio to reading text in other apps. Porting it means finding a way to do each of those on Windows and Linux.</p>
-<p>The Windows and Linux version is still an alpha.</p>
 <h2>The first attempt</h2>
 <p>This wasn't my first try. On October 2 I asked Codex what my options were for Linux and Windows, then asked it to build "just a mock data" version so I could see screenshots, and then, since it looked pretty good, to "do a full conversion and open a PR".</p>
 <p>By lunchtime I had a working app with a native interface and CI on both platforms. A second agent reviewed it and found some real bugs, and the first agent fixed them. Then the PR sat for 16 days, and I closed it.</p>
@@ -143,41 +142,37 @@
 <p>I didn't review the code myself. I judged the work by the screenshots, the demo videos and the CI runs. I'm only comfortable with that because those checks ran the app itself, with real audio and real models. If they had used mocks, I wouldn't have had much to go on.</p>
 <p>There was no API bill. Everything ran on my regular subscription, and I used nearly all of my weekly usage two weeks in a row, together with other projects. The usage limit did slow things down on Sunday. CI didn't cost anything either. GitHub's billing page lists over $1,800 of Actions usage, but Actions is free for public repositories, and LokalBot is open source.</p>
 <h2>What's not done yet</h2>
-<p>It's an alpha. Windows builds aren't code-signed yet, global shortcuts on Wayland have to be set up in the compositor, autocomplete works less well in some Linux apps, Agent Mode on Windows hasn't been tried by hand, and a few Mac features still need porting.</p>
-<h2>What I'd do again</h2>
-<p>I don't know how well this generalizes, but on this project these things helped:</p>
+<p>The Windows and Linux builds are still alpha: Windows binaries aren't code-signed yet, Wayland global shortcuts need compositor setup, Linux autocomplete is rougher in some apps, Agent Mode on Windows hasn't had manual dogfooding, and a few Mac features still need porting.</p>
+<h2>Takeaways</h2>
 <ul>
-<li>Have agents write specs from the existing code before writing new code, and test against real data from the original app. Skipping this is what went wrong the first time.</li>
-<li>Treat parallel agents like a team. Give each one its own part of the code and its own space on shared machines, and ask for a written report at the end.</li>
-<li>Test the app the way people use it, on real desktops, with real audio and real models. Those tests found the bugs that mattered most.</li>
-<li>Keep the decisions for yourself. Most of my messages were nudges, but the decisions were what counted.</li>
-<li>Leave the safety checks on.</li>
+<li>Extract specs and test fixtures from the original codebase before letting agents write new code. Skipping that killed the first attempt.</li>
+<li>Isolate parallel agents on shared machines (separate build directories, virtual displays and process scopes) and require a written handoff report per branch.</li>
+<li>Run end-to-end checks on real desktops with real audio and unmocked local models, while keeping product and scope decisions for yourself.</li>
 </ul>
 <section class="try-lokalbot" id="try-lokalbot" aria-labelledby="try-title">
 <h2 id="try-title">Try LokalBot</h2>
-<p>LokalBot is free and open source, with no account or subscription, and it runs on your own computer. The Mac app is the most complete. Windows and Linux are in alpha, so if something doesn't work for you, please <a href="https://github.com/stevyhacker/lokalbot/issues">open an issue</a>.</p>
+<p>Free and open source, running locally with no account. If something breaks on Windows or Linux, <a href="https://github.com/stevyhacker/lokalbot/issues">open an issue</a>.</p>
 <div class="try-grid">
 <div class="try-card" data-os="mac">
 <p class="try-os">macOS</p>
-<p class="try-req">Apple Silicon, macOS 15 or later</p>
+<p class="try-req">Apple Silicon, macOS 15+</p>
 <a class="try-button" href="https://github.com/stevyhacker/lokalbot/releases/latest/download/LokalBot.dmg">Download for Mac</a>
-<p class="try-note">Or install it with Homebrew:</p>
 <code class="try-cmd">brew install --cask stevyhacker/tap/lokalbot</code>
 </div>
 <div class="try-card" data-os="windows">
 <p class="try-os">Windows <span class="try-alpha">alpha</span></p>
-<p class="try-req">Windows 10 or 11, x64</p>
+<p class="try-req">Windows 10 / 11, x64</p>
 <a class="try-button" href="https://github.com/stevyhacker/lokalbot/releases/latest">Get the Windows installer</a>
-<p class="try-note">Pick the <code>setup.exe</code>. It installs for your user without admin rights. It isn't code-signed yet, so SmartScreen asks first: choose <em>More info</em>, then <em>Run anyway</em>. A portable zip is there too.</p>
+<p class="try-note">User-level <code>setup.exe</code> and portable zip (unsigned).</p>
 </div>
 <div class="try-card" data-os="linux">
 <p class="try-os">Linux <span class="try-alpha">alpha</span></p>
-<p class="try-req">x86_64, glibc 2.39 or newer</p>
+<p class="try-req">x86_64, glibc 2.39+</p>
 <a class="try-button" href="https://github.com/stevyhacker/lokalbot/releases/latest">Get the Linux packages</a>
-<p class="try-note">A <code>.deb</code> for Debian and Ubuntu, an <code>.rpm</code> for Fedora and openSUSE, a package for Arch, or a <code>.tar.gz</code> with an install script.</p>
+<p class="try-note"><code>.deb</code>, <code>.rpm</code>, Arch package and <code>.tar.gz</code>.</p>
 </div>
 </div>
-<p class="try-more">The code is on <a href="https://github.com/stevyhacker/lokalbot">GitHub</a>. The port lives in <a href="https://github.com/stevyhacker/lokalbot/tree/master/LinuxWindows"><code>LinuxWindows/</code></a>, and <a href="https://github.com/stevyhacker/lokalbot/pull/290">PR #290</a> has the screenshots and test notes from the first two days.</p>
+<p class="try-more">Source is in <a href="https://github.com/stevyhacker/lokalbot/tree/master/LinuxWindows"><code>LinuxWindows/</code></a> on <a href="https://github.com/stevyhacker/lokalbot">GitHub</a> (<a href="https://github.com/stevyhacker/lokalbot/pull/290">PR #290</a> has the initial build logs and screenshots).</p>
 </section>
           </div>
 

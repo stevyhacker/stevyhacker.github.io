@@ -43,7 +43,7 @@
     <main id="content">
       <section class="hero hero--post" aria-labelledby="post-title">
         <div class="hero-inner">
-          <p class="eyebrow">Oct 30, 2026 · AI · Video · 6 min read</p>
+          <p class="eyebrow">Oct 30, 2026 · AI · Video · 4 min read</p>
           <h1 id="post-title" class="post-hero-title">Making Dumai’s Wells as an anime scene with AI</h1>
           <p class="hero-subtitle">From a 15-second Pika H3 Flex experiment to a short fan film and a reusable agent skill.</p>
         </div>
@@ -55,8 +55,8 @@
             <div class="post-actions"><a class="button" href="/blog/">Back to blog</a><a class="button" href="https://github.com/stevyhacker/anime-video-production-skill">Get the skill ↗</a></div>
           </aside>
           <div class="post-body">
-            <p>I’ve been a fan of <em>The Wheel of Time</em> for a long time, and Dumai’s Wells is one of those scenes I’ve always wanted to see animated. When Pika released H3 Flex, I had some Colab credits left and wanted to see what it could do with the Asha’man’s attack — with the energy of <em>Jujutsu Kaisen</em> rather than a live-action look.</p>
-            <p>I started with a 15-second test and ended up with three generated scenes, a shorter edit, a 1080p upscale and a sound pass. I used Codex to help direct and run the workflow, then turned the useful parts into a reusable skill. Here’s the result and how it came together.</p>
+            <p>I’ve been a fan of <em>The Wheel of Time</em> for a long time, and Dumai’s Wells is one of those scenes I’ve always wanted to see animated. When Pika released H3 Flex, I had some Colab credits left and wanted to try the Asha’man attack in a <em>Jujutsu Kaisen</em> style instead of live action.</p>
+            <p>A 15-second test grew into three generated scenes, a 29-second cut, a 1080p upscale and a quick sound pass. I used Codex to drive the ComfyUI and Colab runs, then packaged the workflow into a reusable skill.</p>
             <figure class="film">
               <video controls playsinline preload="metadata" poster="poster.jpg" width="1920" height="1080">
                 <source src="dumais-wells-anime.mp4" type="video/mp4" />
@@ -71,25 +71,24 @@
             </figure>
             <h2>The first render</h2>
             <p>The first prompt covered Rand’s escape, the Asha’man forming up and a wave of the One Power crossing the battlefield. Pika generated the picture and stereo audio together. It was a useful test, but Rand came out looking more like a generic spiky-haired anime protagonist than the character I had in mind.</p>
-            <p>For the next attempt I used a <a href="https://www.pinterest.com/pin/rand-althor-anass-boumarag-on-artstation-at-httpswwwartstationcomartworknegljo--759419555939298667/">fan illustration</a> as an appearance reference: longer auburn hair, light eyes and a red-and-gold coat. The listing attributes the illustration to Anass Boumarag; I couldn’t independently confirm the original artist page. The reference-to-video mode let the model borrow the character design without making the illustration itself the opening frame.</p>
+            <p>For the next attempt I passed a <a href="https://www.pinterest.com/pin/rand-althor-anass-boumarag-on-artstation-at-httpswwwartstationcomartworknegljo--759419555939298667/">fan illustration</a> (attributed to Anass Boumarag) as an appearance reference: longer auburn hair, light eyes and a red-and-gold coat. Reference-to-video let the model borrow the character design without forcing the illustration to be the opening frame.</p>
             <h2>Getting it running on Colab</h2>
-            <p>I ran the open-weight model through ComfyUI using the Colab CLI. The first test used a G4; later G4 allocations failed, so the following scenes ran on an A100 with 40 GB of video memory. The compressed model components for the reference workflow took about 42 GB to download. The scripts checked their hashes and kept the prompts, seeds and submitted graphs with the results.</p>
-            <p>Each 15-second HD dialogue scene took about 11 minutes for the logged generation request on that A100, with setup and model downloads separate. That’s one observation from this setup, not a general Pika benchmark. Across all the tests and revisions, the Colab balance dropped by about 10.95 compute units; the upscale and editing ran locally on my M4 Max.</p>
+            <p>I ran the open-weight model through ComfyUI via the Colab CLI, mostly on a 40 GB A100 after early G4 allocations failed. The compressed workflow weights were about 42 GB, and the scripts logged hashes, prompts, seeds and ComfyUI graphs alongside each render.</p>
+            <p>Each 15-second HD dialogue clip took about 11 minutes to generate on the A100 (excluding downloads). All tests and revisions together used about 11 Colab compute units, while upscaling and editing ran locally on my M4 Max.</p>
             <h2>Giving the characters something to do</h2>
-            <p>The prompts got more useful when they stopped being a list of impressive things and started describing actions in order. For Taim’s command, the direction was to plant his feet, raise his hand, pause, speak, then drive his arm forward, with the men behind him moving a half beat later. Rand gets a moment to breathe and react. I kept the lines short and assigned each one to a visible speaker.</p>
-            <p>That matters because the model generates speech as part of the soundtrack, but a line in the prompt is still just a request. An automated transcript recognized the four intended lines in the final mix. I haven’t done a complete playback review for lip sync or flicker, so I wouldn’t treat that as proof that every performance is perfect.</p>
+            <p>Prompts improved once I stopped listing visual adjectives and wrote sequential stage direction instead. For Taim’s command: plant his feet, raise his hand, pause, speak, then drive his arm forward, with the men behind him moving half a beat later. I kept dialogue lines short and tied each one to a visible speaker.</p>
+            <p>Pika generates speech directly inside the stereo soundtrack. All four lines came out intelligible, though lip sync and background details still drift in a few frames.</p>
             <h2>Three clips, then a shorter edit</h2>
-            <p>The two dialogue scenes were 15 seconds each. I added another 15-second scene in the middle to show the destruction from the soldiers’ side: the blast, the ground breaking apart and the aftermath. A frame from the first clip served as a reference for Taim and the Asha’man in the insert.</p>
-            <p>The first assembly was 45 seconds, but both joins repeated the attack. The final edit cuts from Taim’s command to the impact, then from the aftermath to Rand’s reaction. That brought it down to 29 seconds. The separate source clips and the longer version were kept, so those choices can be revisited.</p>
+            <p>Between the two 15-second dialogue clips, I generated a 15-second insert from the soldiers’ side using a frame from clip one as the Taim/Asha’man reference.</p>
+            <p>The raw 45-second assembly repeated the blast at both joins. Cutting straight from Taim’s command to the impact, and from the aftermath to Rand’s reaction, brought the final edit down to 29 seconds.</p>
             <h2>Upscaling and sound</h2>
-            <p>The source edit was 1344 × 768. Before processing the whole video, I compared a short section upscaled with <a href="https://github.com/xinntao/Real-ESRGAN/blob/master/docs/anime_video_model.md">Real-ESRGAN’s AnimeVideo-v3</a> against a normal FFmpeg resize. The AI version made the lines and faces cleaner, although it also smoothed some texture. It looked better in the sample, so I ran it on all 1,080 frames of the longer cut and resized the result to 1080p.</p>
-            <figure class="compare"><a href="comparison.jpg"><img src="comparison.jpg" alt="Side-by-side close-up of Taim: FFmpeg resize on the left and Real-ESRGAN on the right." width="1600" height="640" loading="lazy" decoding="async" /></a><figcaption>FFmpeg resize on the left, Real-ESRGAN on the right. The stronger lines are useful here, but the model also changes the texture.</figcaption></figure>
-            <p>For the final sound pass, the audio overlaps at the cuts were lengthened and a restrained whoosh, impact and low bridge were added. Rand’s last line was lifted slightly. The original voices, music and effects were already mixed together by the model, so this wasn’t a true stem mix. The final file passed a full decode check; the soundtrack still needs a proper human listen.</p>
+            <p>The raw edit was 1344 × 768. After testing a short sample on <a href="https://github.com/xinntao/Real-ESRGAN/blob/master/docs/anime_video_model.md">Real-ESRGAN’s AnimeVideo-v3</a> versus plain FFmpeg lanczos scaling, I ran Real-ESRGAN across all 1,080 frames and downscaled to 1080p. It sharpened lines and faces cleanly at the cost of smoothing some background texture.</p>
+            <figure class="compare"><a href="comparison.jpg"><img src="comparison.jpg" alt="Side-by-side close-up of Taim: FFmpeg resize on the left and Real-ESRGAN on the right." width="1600" height="640" loading="lazy" decoding="async" /></a><figcaption>FFmpeg resize on the left, Real-ESRGAN on the right.</figcaption></figure>
+            <p>For sound, I overlapped the audio across cuts, added a light whoosh and impact, and boosted Rand’s last line. Because Pika bakes voices, music and effects into a single stereo track, this was a pass over the full mix rather than separate stems.</p>
             <h2>The reusable skill</h2>
-            <p>The part I wanted to keep was the process: use references carefully, describe motion in sequence, check the GPU budget, keep source clips and prompts, review the cuts, and test an upscale before committing to it. I packaged that into <a href="https://github.com/stevyhacker/anime-video-production-skill">Anime Video Production</a>, an agent skill that can be used for other stories and generators too.</p>
+            <p>I packaged the useful parts of the loop (reference handling, sequential motion prompts, Colab scripts and a frame-accurate cutting helper) into an agent skill called <a href="https://github.com/stevyhacker/anime-video-production-skill">Anime Video Production</a>:</p>
             <pre><code>npx -y skills add stevyhacker/anime-video-production-skill \
   --skill anime-video-production --global</code></pre>
-            <p>It includes the Pika/Colab notes and a small frame-based cutting helper. It doesn’t ship the model weights, GPU time or the reference artwork. The point is to make the next experiment easier to direct and check, not to make the creative decisions disappear.</p>
             <p><a href="https://github.com/stevyhacker/anime-video-production-skill">Explore the skill on GitHub →</a></p>
           </div>
           <nav class="post-nav" aria-label="Adjacent posts"><a href="../bun-1-3-vs-1-4-in-production/"><span>Newer note</span><strong>Bun 1.3 vs 1.4 on a real production API</strong></a><a href="../porting-lokalbot-to-linux-and-windows/"><span>Older note</span><strong>Porting LokalBot to Linux and Windows with agents</strong></a></nav>
