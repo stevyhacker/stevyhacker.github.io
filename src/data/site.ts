@@ -78,6 +78,7 @@ export const ABOUT = [
 export const NAV = [
   { href: '#work', label: 'Work' },
   { href: '#about', label: 'About' },
+  { href: '/games/', label: 'Games' },
   { href: '/blog/', label: 'Blog' },
   { href: '#contact', label: 'Contact' },
 ] as const;

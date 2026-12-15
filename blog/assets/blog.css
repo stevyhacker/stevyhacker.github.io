@@ -844,7 +844,7 @@ h1, h2, h3, p { margin-top: 0; }
     letter-spacing: 0.08em;
   }
   .nav-links li:nth-child(2),
-  .nav-links li:nth-child(4) { display: none; }
+  .nav-links li:last-child { display: none; }
   .nav-cta { padding: 0 13px; }
   .hero { padding: 108px 18px 48px; }
   .section { padding: 64px 18px; }
@@ -856,6 +856,12 @@ h1, h2, h3, p { margin-top: 0; }
   .note-card h3 { font-size: clamp(28px, 8.4vw, 36px); }
   .post-meta-card { justify-content: flex-start; }
   .post-layout { padding-inline: 18px; }
+}
+
+@media (max-width: 374px) {
+  .mai-nav { padding-inline: 12px; gap: 8px; }
+  .nav-links { gap: 10px; letter-spacing: 0.04em; }
+  .nav-cta { padding-inline: 9px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
