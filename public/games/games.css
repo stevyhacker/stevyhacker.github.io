@@ -120,7 +120,7 @@ h1 em {
   list-style: none;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(20px, 2.35vw, 36px);
+  gap: clamp(36px, 3.4vw, 56px) clamp(20px, 2.35vw, 36px);
   margin-block: 0;
   padding: clamp(34px, 3.6vw, 60px) 0 clamp(38px, 4.4vw, 74px);
   scroll-margin-top: var(--nav-height);
@@ -161,7 +161,7 @@ h1 em {
 
 h2 {
   margin: .24em 0 0;
-  font-size: clamp(2.02rem, 3vw, 2.65rem);
+  font-size: clamp(1.8rem, 2.9vw, 2.55rem);
 }
 
 .games a > p, footer {
@@ -229,6 +229,9 @@ footer a:hover { color: var(--red); }
     background-position: center;
     background-size: cover;
   }
+  .command::after { background-image: url(command.webp); }
+  .quest::after { background-image: url(quest.webp); }
+  .village::after { background-image: url(village.webp); }
   .run::after { background-image: url(run.webp); }
   .defend::after { background-image: url(defend.webp); }
   .race::after { background-image: url(race.webp); }
@@ -247,9 +250,12 @@ footer a:hover { color: var(--red); }
 @media (min-width: 740px) and (max-width: 960px) {
   :root { --measure: 94vw; }
   .title { width: 54%; left: 28%; }
-  .caption .label { font-size: .65rem; letter-spacing: .1em; }
+  .games { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; }
+  h2 { font-size: clamp(2rem, 4.5vw, 2.5rem); }
+}
+
+@media (max-width: 1100px) {
   .play { padding-inline: .85rem; font-size: .87rem; }
-  .games { gap: 16px; }
 }
 
 @media (max-width: 739px) {
@@ -261,7 +267,7 @@ footer a:hover { color: var(--red); }
   .title p:last-child { font-size: clamp(.82rem, 3.35vw, 1.05rem); margin-inline: auto; max-width: 92%; }
   .games { grid-template-columns: 1fr; padding-block: 28px 38px; gap: 36px; }
   .caption { margin: 1.2rem 0 .36rem; }
-  h2 { font-size: 2.3rem; }
+  h2 { font-size: clamp(1.75rem, 9vw, 2.3rem); }
   footer { flex-direction: column; gap: .8rem; }
 }
 

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Montenegro, 1876 · Games by Stevan Bogosavljević</title>
     <meta name="theme-color" content="#f2d3ad" />
-    <meta name="description" content="Play Vučji do, Odbrana and Galop. Three free browser games in Montenegrin, from a mountain run to tower defense and horse racing." />
+    <meta name="description" content="Play six free browser games set in Montenegro in 1876. Race horses, lead Vuk through the mountains or build a village. In Montenegrin on mobile and desktop." />
     <link rel="canonical" href="https://stevan.bogosavljevic.me/games/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,9 +15,9 @@
     <link rel="stylesheet" href="games.css" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Montenegro, 1876 · Games by Stevan Bogosavljević" />
-    <meta property="og:description" content="Run through the mountains, defend the pass or race on horseback. Three games in Montenegrin, playable on your phone or computer." />
+    <meta property="og:description" content="Command two fronts, race on horseback or guide a mountain village through winter. Play six games in Montenegrin on your phone or computer." />
     <meta property="og:url" content="https://stevan.bogosavljevic.me/games/" />
-    <meta property="og:image" content="https://stevan.bogosavljevic.me/games/share.jpg" />
+    <meta property="og:image" content="https://stevan.bogosavljevic.me/games/share.jpg?v=6" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:type" content="image/jpeg" />
@@ -25,8 +25,8 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@stevyhacker" />
     <meta name="twitter:title" content="Montenegro, 1876 · Games by Stevan Bogosavljević" />
-    <meta name="twitter:description" content="Run through the mountains, defend the pass or race on horseback. Three games in Montenegrin, playable on your phone or computer." />
-    <meta name="twitter:image" content="https://stevan.bogosavljevic.me/games/share.jpg" />
+    <meta name="twitter:description" content="Command two fronts, race on horseback or guide a mountain village through winter. Play six games in Montenegrin on your phone or computer." />
+    <meta name="twitter:image" content="https://stevan.bogosavljevic.me/games/share.jpg?v=6" />
     <meta name="twitter:image:alt" content="Montenegro, 1876. A red flag flies over a stone tower in the mountains above a village." />
   </head>
   <body>
@@ -50,13 +50,52 @@
           <img src="wide.webp" width="2700" height="660" fetchpriority="high" alt="" />
         </picture>
         <div class="title">
-          <p class="label">Browser games</p>
+          <p class="label">Six browser games</p>
           <h1>Montenegro, <em>1876</em></h1>
           <p>Play in Montenegrin on mobile or desktop.</p>
         </div>
       </div>
 
       <ul class="games" id="games" aria-label="Choose a game">
+        <li>
+          <a href="https://play.bogosavljevic.me/vojvoda" aria-labelledby="play-command command" aria-describedby="command-genre command-info">
+            <div class="print command"><img src="vojvoda.webp" width="900" height="473" alt="" /></div>
+            <div class="caption">
+              <div>
+                <p class="label" id="command-genre">Real-time strategy</p>
+                <h2 lang="cnr-Latn" id="command">Vojvoda</h2>
+              </div>
+              <span class="play" id="play-command">Play</span>
+            </div>
+            <p id="command-info">Lead Vuk and his squads along two roads. Hold the bridges and escort caravans to safety.</p>
+          </a>
+        </li>
+        <li>
+          <a href="https://play.bogosavljevic.me/posljednji-junak" aria-labelledby="play-quest quest" aria-describedby="quest-genre quest-info">
+            <div class="print quest"><img src="posljednji-junak.webp" width="900" height="473" alt="" /></div>
+            <div class="caption">
+              <div>
+                <p class="label" id="quest-genre">Action adventure</p>
+                <h2 lang="cnr-Latn" id="quest">Posljednji junak</h2>
+              </div>
+              <span class="play" id="play-quest">Play</span>
+            </div>
+            <p id="quest-info">Follow Vuk through six chapters, from delivering letters in Grahovo to raising the flag at Vučji do.</p>
+          </a>
+        </li>
+        <li>
+          <a href="https://play.bogosavljevic.me/katun" aria-labelledby="play-village village" aria-describedby="village-genre village-info">
+            <div class="print village"><img src="katun.webp" width="900" height="473" alt="" /></div>
+            <div class="caption">
+              <div>
+                <p class="label" id="village-genre">Village builder</p>
+                <h2 lang="cnr-Latn" id="village">Katun</h2>
+              </div>
+              <span class="play" id="play-village">Play</span>
+            </div>
+            <p id="village-info">Take your flock to the summer pastures, make cheese and bring the village through winter.</p>
+          </a>
+        </li>
         <li>
           <a href="https://play.bogosavljevic.me/vucji-do" aria-labelledby="play-run run" aria-describedby="run-genre run-info">
             <div class="print run"><img src="vucji-do.webp" width="900" height="473" alt="" /></div>
