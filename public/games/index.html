@@ -13,6 +13,8 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..72,400..800&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&amp;display=swap" />
     <link rel="stylesheet" href="/blog/assets/blog.css" />
     <link rel="stylesheet" href="games.css" />
+    <link rel="stylesheet" href="music/player.css" />
+    <script type="module" src="music/player.js"></script>
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Montenegro, 1876 · Games by Stevan Bogosavljević" />
     <meta property="og:description" content="Command two fronts, race on horseback or guide a mountain village through winter. Play six games in Montenegrin on your phone or computer." />
@@ -136,9 +138,80 @@
           </a>
         </li>
       </ul>
+
+      <section id="music" lang="cnr-Latn" aria-labelledby="album-title" hidden>
+        <div class="album">
+          <div class="album-header">
+            <div class="album-brand">
+              <img width="80" height="60" src="music/eagle.svg" alt="" loading="lazy" />
+              <div>
+                <div class="kicker">Crna Gora ✦ 1876</div>
+                <h2 id="album-title">Muzika iz igara</h2>
+              </div>
+            </div>
+            <div class="tabs" role="group" aria-label="Vrsta snimka">
+              <button aria-pressed="true">Cijele teme</button><button aria-pressed="false">U igri</button>
+            </div>
+          </div>
+          <div class="grid">
+            <section aria-label="Plejer">
+              <div class="art">
+                <img id="art" loading="lazy" src="vucji-do.webp" width="1200" height="630" alt="" />
+              </div>
+              <div class="head">
+                <h3 aria-live="polite">Glas s kamena</h3>
+                <span id="counter" aria-hidden="true"></span>
+              </div>
+              <div class="menu">
+                <div class="actions">
+                  <button id="prev" aria-label="Prethodna tema" title="Prethodna tema">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h3v16H4zm3 8 13-8v16z" /></svg>
+                  </button>
+                  <button id="play" aria-label="Pusti" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path class="play-icon" d="M6 2 22 12 6 22Z" />
+                      <path class="pause" d="M5 3h5v18H5zm9 0h5v18h-5z" />
+                    </svg>
+                  </button>
+                  <button id="next" aria-label="Sljedeća tema" title="Sljedeća tema">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 4h3v16h-3zM4 4l13 8-13 8z" /></svg>
+                  </button>
+                </div>
+                <div id="wave">
+                  <canvas aria-hidden="true"></canvas
+                  ><input id="seek" type="range" min="0" max="1" step=".05" value="0" aria-label="Položaj u snimku" />
+                </div>
+                <button id="loop" aria-label="Ponavljaj temu" aria-pressed="false" title="Ponavljaj temu">
+                  <svg
+                    viewBox="0 0 24 24"
+                    style="
+                      fill: none;
+                      stroke: currentColor;
+                      stroke-width: 1.9;
+                      stroke-linecap: round;
+                      stroke-linejoin: round;
+                    "
+                    aria-hidden="true"
+                  >
+                    <path d="M17 2l4 4-4 4m4-4H7a5 5 0 0 0-5 5v2M7 22l-4-4 4-4m-4 4h14a5 5 0 0 0 5-5v-2" />
+                  </svg>
+                </button>
+              </div>
+            </section>
+            <section id="queue" aria-label="Spisak tema">
+              <div class="meta"><span class="tag">Šest tema</span><span id="total"></span></div>
+              <ol></ol>
+            </section>
+          </div>
+          <div class="liner">
+            <p id="track-note"></p>
+            <span id="credit">Google Lyria 4</span>
+          </div>
+        </div>
+      </section>
     </main>
     <footer>
-      <p>I built these games with Codex. Even the mountain ridges and the sound of hoofbeats come from code.</p>
+      <p>I built these games with Codex and drew the artwork with code. Each game has its own score made with Google Lyria 4.</p>
       <a href="https://github.com/stevyhacker/1876-game">View source on GitHub <span aria-hidden="true">↗</span></a>
     </footer>
   </body>
